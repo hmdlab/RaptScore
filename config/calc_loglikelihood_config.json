@@ -1,0 +1,29 @@
+{
+    "DatasetA": {
+      "raptpath": "data/DatasetA/score.csv",
+      "fwd": "GGGAAGCTCCGTCGAGCT",
+      "rev": "TACGCCTGCGTAGCTCCT",
+      "seq_col": "random_region",
+      "fraction": 1,
+      "explanation": "",
+      "save_varnames":["dataname","path","model_checkpoints_list","explanation","seq_col","fraction","fwd","rev"]
+    },
+    "DatasetB": {
+      "raptpath": "data/DatasetB/score.csv",
+      "fwd": "GGGAGAACTTCGACT",
+      "rev": "CGTGCAGAGATCCTC",
+      "seq_col": "random_region",
+      "fraction": 1,
+      "explanation": "",
+      "save_varnames":["dataname","path","model_checkpoints_list","explanation","seq_col","fraction","fwd","rev"]
+    },
+    "DatasetC": {
+      "raptpath": "data/DatasetC/score.csv",
+      "fwd": "GGGA",
+      "rev": "CTCGA",
+      "seq_col": "random_region",
+      "fraction": 1,
+      "explanation": "",
+      "save_varnames":["dataname","path","model_checkpoints_list","explanation","seq_col","fraction","fwd","rev"]
+    }
+  }

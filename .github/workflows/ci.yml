@@ -1,0 +1,88 @@
+name: CI - Environment Setup Test
+
+on:
+  pull_request:
+    branches: [ main ]
+    types: [ closed ]
+
+jobs:
+  test-environment:
+    if: github.event.pull_request.merged == true
+    runs-on: ubuntu-latest
+
+    steps:
+    - name: Checkout repository with submodules
+      uses: actions/checkout@v4
+      with:
+        submodules: recursive
+        fetch-depth: 0
+
+    - name: Install uv
+      run: |
+        curl -LsSf https://astral.sh/uv/install.sh | sh
+        echo "$HOME/.local/bin" >> $GITHUB_PATH
+
+    - name: Install Rust (for tokenizers build)
+      run: |
+        curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh -s -- -y
+        echo "$HOME/.cargo/bin" >> $GITHUB_PATH
+
+    - name: Verify directory structure
+      run: |
+        echo "Checking repository structure..."
+        ls -la
+        echo "Checking DNABERT submodule..."
+        ls -la third_party/
+        if [ ! -d "third_party/DNABERT" ]; then
+          echo "ERROR: DNABERT submodule not found!"
+          exit 1
+        fi
+        ls -la third_party/DNABERT/
+
+    - name: Cache uv & cargo
+      uses: actions/cache@v3
+      with:
+        path: |
+          ~/.cache/uv
+          ~/.cargo
+        key: ${{ runner.os }}-uv-${{ hashFiles('uv.lock') }}
+        restore-keys: |
+          ${{ runner.os }}-uv-
+
+    - name: Install dependencies with uv sync
+      run: |
+        uv --version
+        rustc --version
+        cargo --version
+        uv sync
+
+    - name: Verify editable installation (transformers etc.)
+      run: |
+        echo "Python path:"
+        uv run python -c "import sys; print(sys.path)"
+        echo "Transformers version & path:"
+        uv run python -c "import transformers; print(transformers.__version__, transformers.__file__)"
+
+    - name: Test basic imports
+      run: |
+        echo "Testing PyTorch import..."
+        uv run python -c "import torch; print('PyTorch', torch.__version__)"
+        echo "CUDA available (expected False in CI):"
+        uv run python -c "import torch; print(torch.cuda.is_available())"
+        echo "Testing transformers import..."
+        uv run python -c "import transformers; print('Transformers OK')"
+        echo "Testing scientific stack..."
+        uv run python -c "import numpy, pandas, scipy; print('NumPy', numpy.__version__, 'Pandas', pandas.__version__, 'SciPy', scipy.__version__)"
+
+    - name: DNABERT tokenizer smoke test (best-effort)
+      run: |
+        uv run python << 'PY'
+        import sys
+        print("=== DNABERT smoke test ===")
+        try:
+            from transformers import DNATokenizer
+            tok = DNATokenizer.from_pretrained("third_party/DNABERT/src/transformers/dnabert-config/bert-config-3/")
+            print("DNATokenizer OK:", tok.tokenize("ATCGATCGATCG")[:8])
+        except Exception as e:
+            print("DNABERT tokenizer test skipped/warn:", e)
+        PY

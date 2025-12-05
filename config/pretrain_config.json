@@ -1,0 +1,32 @@
+{
+  "DatasetA": {
+    "r_num_array": [1, 2, 3, 4, 5, 6, "ALL"],
+    "csv_path": "data/DatasetA/score.csv",
+    "duplication_array": ["+", "log", "-"],
+    "randomonly_array": ["+", "-"],
+    "fwd": "GGGAAGCTCCGTCGAGCT",
+    "rev": "TACGCCTGCGTAGCTCCT",
+    "targetlength": 35,
+    "basemodel_array": ["Vnl", "Ptd"]
+  },
+  "DatasetB": {
+    "r_num_array": [0, 1, 2, 3, 4, 5, 6, 7, "ALL"], 
+    "csv_path": "data/DatasetB/score.csv",
+    "duplication_array": ["+", "log", "-"],
+    "randomonly_array": ["+", "-"],
+    "fwd": "GGGAGAACTTCGACT",
+    "rev": "CGTGCAGAGATCCTC",
+    "targetlength": 35,
+    "basemodel_array": ["Vnl", "Ptd"]
+  },
+  "DatasetC": {
+    "r_num_array": [2, 3, 4, 5, 6,"ALL"], 
+    "csv_path": "data/DatasetC/score.csv",
+    "duplication_array": ["+", "log", "-"],
+    "randomonly_array": ["+", "-"],
+    "fwd": "GGGA",
+    "rev": "CTCGA",
+    "targetlength": 30,
+    "basemodel_array": ["Vnl", "Ptd"]
+  }
+  }

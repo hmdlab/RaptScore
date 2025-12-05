@@ -1,0 +1,126 @@
+{
+  "datasets": {
+    "DatasetA": {
+      "forward_primer": "TAATACGACTCACTATAGGGAAGCTCCGTCGAGCT",
+      "reverse_primer": "TACGCCTGCGTAGCTCCT",
+      "sequence_minimum_length": 35,
+      "sequence_maximum_length": 35,
+      "input_file_list": [
+        {
+          "round_id": 1,
+          "round_name": "Round1",
+          "file_path": "/pathto/xxx.fastq"
+        },
+        {
+          "round_id": 2,
+          "round_name": "Round2",
+          "file_path": "/pathto/xxx.fastq"
+        },
+        {
+          "round_id": 3,
+          "round_name": "Round3",
+          "file_path": "/pathto/xxx.fastq"
+        },
+        {
+          "round_id": 4,
+          "round_name": "Round4",
+          "file_path": "/pathto/xxx.fastq"
+        },
+        {
+          "round_id": 5,
+          "round_name": "Round5",
+          "file_path": "/pathto/xxx.fastq"
+        },
+        {
+          "round_id": 6,
+          "round_name": "Round6",
+          "file_path": "/pathto/xxx.fastq"
+        }
+      ],
+      "analysis_output_path": "data/DatasetA/"
+    },
+    "DatasetB": {
+      "forward_primer": "TAATACGACTCACTATAGGGAGAACTTCGACT",
+      "reverse_primer": "CGTGCAGAGATCCTC",
+      "sequence_minimum_length": 35,
+      "sequence_maximum_length": 35,
+      "input_file_list": [
+        {
+          "round_id": 1,
+          "round_name": "Round0",
+          "file_path": "/pathto/xxx.fastq"
+        },
+        {
+          "round_id": 2,
+          "round_name": "Round1",
+          "file_path": "/pathto/xxx.fastq"
+        },
+        {
+          "round_id": 3,
+          "round_name": "Round2",
+          "file_path": "/pathto/xxx.fastq"
+        },
+        {
+          "round_id": 4,
+          "round_name": "Round3",
+          "file_path": "/pathto/xxx.fastq"
+        },
+        {
+          "round_id": 5,
+          "round_name": "Round4",
+          "file_path": "/pathto/xxx.fastq"
+        },
+        {
+          "round_id": 6,
+          "round_name": "Round5",
+          "file_path": "/pathto/xxx.fastq"
+        },
+        {
+          "round_id": 7,
+          "round_name": "Round6",
+          "file_path": "/pathto/xxx.fastq"
+        },
+        {
+          "round_id": 8,
+          "round_name": "Round7",
+          "file_path": "/pathto/xxx.fastq"
+        }
+      ],
+      "analysis_output_path": "data/DatasetB/"
+    },
+    "DatasetC": {
+      "forward_primer": "TAATACGACTCACTATAGGGA",
+      "reverse_primer": "CTCGAGAAAAAATACAAAGCGTA",
+      "sequence_minimum_length": 30,
+      "sequence_maximum_length": 30,
+      "input_file_list": [
+        {
+          "round_id": 1,
+          "round_name": "Round2",
+          "file_path": "/pathto/xxx.fastq"
+        },
+        {
+          "round_id": 2,
+          "round_name": "Round3",
+          "file_path": "/pathto/xxx.fastq"
+        },
+        {
+          "round_id": 3,
+          "round_name": "Round4",
+          "file_path": "/pathto/xxx.fastq"
+        },
+        {
+          "round_id": 4,
+          "round_name": "Round5",
+          "file_path": "/pathto/xxx.fastq"
+        },
+        {
+          "round_id": 5,
+          "round_name": "Round6",
+          "file_path": "/pathto/xxx.fastq"
+        }
+      ],
+      "analysis_output_path": "data/DatasetC/"
+    }
+  }
+}

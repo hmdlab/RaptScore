@@ -1,0 +1,9 @@
+runs/
+__pycache__/
+*.pyc
+*.pyo
+.vscode/
+.ruff_cache/
+.pytest_cache/
+src/raptscore.egg-info/*
+test/

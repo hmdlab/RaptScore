@@ -1,0 +1,7 @@
+*
+!.gitignore
+!DatasetA/
+!DatasetA/sample.csv
+!ga/
+!ga/**/*
+!sample_data.csv
